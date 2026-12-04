@@ -1,0 +1,101 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-cream: #F8F3E9;
+  --color-cream-deep: #EFE6D5;
+  --color-teal: #176B59;
+  --color-teal-dark: #0F4E40;
+  --color-lime: #B9C96A;
+  --color-gold: #F0C46A;
+  --color-coral: #D95B50;
+  --color-coral-deep: #C4463B;
+  --color-forest: #263B31;
+
+  --font-display: var(--font-archivo-black), Impact, "Arial Black", sans-serif;
+  --font-sans: var(--font-jakarta), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-space-mono), ui-monospace, monospace;
+}
+
+:root {
+  --bg-cream: #F8F3E9;
+  --brand-teal: #176B59;
+  --brand-lime: #B9C96A;
+  --brand-gold: #F0C46A;
+  --brand-coral: #D95B50;
+  --text-forest: #263B31;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-cream);
+  color: var(--text-forest);
+  overflow-x: clip;
+}
+
+body {
+  background-color: var(--bg-cream);
+  color: var(--text-forest);
+  font-family: var(--font-sans);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background-color: #D95B50;
+  color: #F8F3E9;
+}
+
+@keyframes cia-marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-cia-marquee {
+  animation: cia-marquee 26s linear infinite;
+}
+
+.animate-cia-marquee:hover {
+  animation-play-state: paused;
+}
+
+@keyframes cia-spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-cia-spin-slow {
+  animation: cia-spin-slow 22s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-cia-marquee,
+  .animate-cia-spin-slow {
+    animation: none !important;
+  }
+}
+
+/* Editorial subtle pattern behind bestseller cards */
+.bg-teal-pattern {
+  background-image:
+    radial-gradient(circle at 20% 25%, rgba(240, 196, 106, 0.14) 0%, transparent 45%),
+    radial-gradient(circle at 80% 75%, rgba(185, 201, 106, 0.12) 0%, transparent 50%),
+    repeating-linear-gradient(
+      -35deg,
+      rgba(248, 243, 233, 0.03) 0px,
+      rgba(248, 243, 233, 0.03) 14px,
+      transparent 14px,
+      transparent 34px
+    );
+}
