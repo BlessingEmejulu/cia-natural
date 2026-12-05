@@ -49,10 +49,10 @@ export function Navbar() {
             />
           </span>
           <span className="flex flex-col leading-none">
-            <span className="font-display text-lg tracking-tight text-teal uppercase sm:text-xl">
+            <span className="font-display text-lg font-extrabold tracking-[-0.03em] text-teal uppercase sm:text-xl">
               CIA <span className="text-coral">NATURAL</span>
             </span>
-            <span className="font-mono text-[10px] font-bold tracking-[0.14em] text-forest/70 uppercase">
+            <span className="font-accent text-[11px] font-semibold italic tracking-wide text-forest/75">
               Uli Campus
             </span>
           </span>
@@ -114,7 +114,7 @@ export function Navbar() {
                   className="flex min-h-[44px] items-center justify-between rounded-xl px-3 text-sm font-extrabold tracking-widest text-forest uppercase transition-colors hover:bg-cream-deep hover:text-coral"
                 >
                   <span>{item.label}</span>
-                  <span className="font-mono text-xs text-forest/40">→</span>
+                  <span className="text-xs font-semibold text-forest/40">→</span>
                 </a>
               ))}
               <a

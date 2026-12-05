@@ -129,11 +129,11 @@ export function OrderSection({
           transition={{ duration: 0.55 }}
           className="mx-auto max-w-3xl text-center"
         >
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-coral/15 px-3.5 py-1 font-mono text-[11px] font-bold tracking-[0.16em] text-coral uppercase">
+          <span className="font-accent inline-flex items-center gap-1.5 rounded-full bg-coral/15 px-4 py-1 text-sm font-semibold italic text-coral">
             <MessageCircle className="h-3.5 w-3.5" />
-            Direct WhatsApp Ordering
+            Direct WhatsApp ordering
           </span>
-          <h2 className="mt-3 font-display text-3xl leading-[1.03] tracking-tight text-forest uppercase sm:text-5xl">
+          <h2 className="mt-3 font-display text-3xl leading-[0.98] font-extrabold tracking-[-0.035em] text-forest uppercase sm:text-5xl lg:text-[3.5rem]">
             YOUR NEXT FAVOURITE SIP IS ONE MESSAGE AWAY.
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-forest/75 sm:text-base">
@@ -182,10 +182,10 @@ export function OrderSection({
                   animate={{ scale: 1 }}
                   className="absolute top-2 right-0 flex h-14 w-14 flex-col items-center justify-center rounded-full bg-coral text-cream shadow-lg ring-4 ring-white"
                 >
-                  <span className="font-display text-lg leading-none">
+                  <span className="font-display text-lg leading-none font-extrabold">
                     ×{Number.isFinite(watchedQuantity) ? watchedQuantity : 1}
                   </span>
-                  <span className="font-mono text-[9px] font-bold uppercase">
+                  <span className="text-[10px] font-bold tracking-wider uppercase">
                     {watchedSize}
                   </span>
                 </motion.div>
@@ -193,10 +193,10 @@ export function OrderSection({
 
               {/* Active Selection Readout */}
               <div className="relative z-10 mt-5 w-full rounded-2xl bg-cream p-4 text-center">
-                <p className="font-mono text-[10px] font-bold tracking-[0.14em] text-teal uppercase">
+                <p className="font-accent text-xs font-semibold italic text-teal">
                   Ready for WhatsApp
                 </p>
-                <p className="mt-1 font-display text-lg text-forest uppercase">
+                <p className="mt-1 font-display text-xl font-extrabold tracking-[-0.025em] text-forest uppercase">
                   {activeProduct.name}
                 </p>
                 <p className="mt-1 inline-flex items-center gap-1.5 text-xs font-medium text-forest/70">
@@ -225,7 +225,7 @@ export function OrderSection({
                 <div className="sm:col-span-2">
                   <label
                     htmlFor="customerName"
-                    className="mb-1.5 block font-mono text-xs font-bold tracking-[0.14em] text-cream uppercase"
+                    className="mb-1.5 block text-xs font-bold tracking-[0.1em] text-cream uppercase"
                   >
                     Your Name *
                   </label>
@@ -248,7 +248,7 @@ export function OrderSection({
                 <div className="sm:col-span-2">
                   <label
                     htmlFor="productId"
-                    className="mb-1.5 block font-mono text-xs font-bold tracking-[0.14em] text-cream uppercase"
+                    className="mb-1.5 block text-xs font-bold tracking-[0.1em] text-cream uppercase"
                   >
                     Choose Your Drink *
                   </label>
@@ -272,7 +272,7 @@ export function OrderSection({
 
                 {/* Animated Bottle Size Selector */}
                 <div>
-                  <span className="mb-1.5 block font-mono text-xs font-bold tracking-[0.14em] text-cream uppercase">
+                  <span className="mb-1.5 block text-xs font-bold tracking-[0.1em] text-cream uppercase">
                     Bottle Size *
                   </span>
                   <div className="grid grid-cols-2 gap-1.5 rounded-2xl bg-forest/20 p-1.5">
@@ -285,7 +285,7 @@ export function OrderSection({
                           onClick={() =>
                             setValue("size", size, { shouldValidate: true })
                           }
-                          className={`relative min-h-[42px] rounded-xl font-mono text-xs font-bold tracking-wider uppercase transition-colors ${
+                          className={`relative min-h-[42px] rounded-xl text-xs font-extrabold tracking-[0.08em] uppercase transition-colors ${
                             active
                               ? "text-forest"
                               : "text-cream/85 hover:text-white"
@@ -318,7 +318,7 @@ export function OrderSection({
                 <div>
                   <label
                     htmlFor="quantity"
-                    className="mb-1.5 block font-mono text-xs font-bold tracking-[0.14em] text-cream uppercase"
+                    className="mb-1.5 block text-xs font-bold tracking-[0.1em] text-cream uppercase"
                   >
                     Quantity *
                   </label>
@@ -337,7 +337,7 @@ export function OrderSection({
                       min={1}
                       max={100}
                       {...register("quantity", { valueAsNumber: true })}
-                      className="w-16 bg-transparent text-center font-display text-lg text-forest focus:outline-none"
+                      className="w-16 bg-transparent text-center font-display text-lg font-extrabold text-forest focus:outline-none"
                     />
                     <button
                       type="button"
@@ -359,7 +359,7 @@ export function OrderSection({
                 <div className="sm:col-span-2">
                   <label
                     htmlFor="message"
-                    className="mb-1.5 block font-mono text-xs font-bold tracking-[0.14em] text-cream uppercase"
+                    className="mb-1.5 block text-xs font-bold tracking-[0.1em] text-cream uppercase"
                   >
                     Optional Note (Hostel / Pickup Time / Mixed Flavours)
                   </label>
@@ -380,10 +380,10 @@ export function OrderSection({
 
               {/* Compact Message Preview */}
               <div className="mt-5 rounded-2xl border border-cream/25 bg-forest/20 p-4">
-                <p className="font-mono text-[10px] font-bold tracking-[0.14em] text-gold uppercase">
-                  WhatsApp Message Preview
+                <p className="font-accent text-xs font-semibold italic text-gold">
+                  WhatsApp message preview
                 </p>
-                <pre className="mt-1.5 max-h-28 overflow-y-auto font-mono text-[11px] leading-relaxed whitespace-pre-wrap text-cream/90">
+                <pre className="mt-1.5 max-h-28 overflow-y-auto font-sans text-xs leading-relaxed whitespace-pre-wrap text-cream/92">
                   {previewText}
                 </pre>
               </div>
@@ -429,7 +429,7 @@ export function OrderSection({
                       href={lastWhatsAppUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-full bg-teal px-4 py-2 font-mono text-[11px] font-bold text-cream uppercase hover:bg-coral"
+                      className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-full bg-teal px-4 py-2 text-[11px] font-extrabold tracking-[0.1em] text-cream uppercase hover:bg-coral"
                     >
                       Open Again
                       <ExternalLink className="h-3.5 w-3.5" />

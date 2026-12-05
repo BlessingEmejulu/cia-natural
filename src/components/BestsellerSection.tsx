@@ -23,10 +23,10 @@ export function BestsellerSection({ onPrefillOrder }: BestsellerSectionProps) {
             viewport={{ once: true, margin: "-80px" }}
             transition={{ duration: 0.55 }}
           >
-            <span className="inline-block rounded-full border border-gold/40 bg-gold/15 px-3.5 py-1 font-mono text-[11px] font-bold tracking-[0.16em] text-gold uppercase">
-              Uli Campus Lineup
+            <span className="font-accent inline-block rounded-full border border-gold/40 bg-gold/15 px-4 py-1 text-sm font-semibold italic text-gold">
+              Uli Campus lineup
             </span>
-            <h2 className="mt-3 font-display text-3xl tracking-tight text-white uppercase sm:text-5xl lg:text-[3.4rem]">
+            <h2 className="mt-3 font-display text-3xl leading-[0.98] font-extrabold tracking-[-0.035em] text-white uppercase sm:text-5xl lg:text-[3.7rem]">
               OUR FAVOURITE SIPS.
             </h2>
           </motion.div>
@@ -105,7 +105,7 @@ function BestsellerPosterCard({
       <div className="relative z-10 flex flex-col gap-2">
         <div className="flex items-center justify-between gap-2">
           <span
-            className="inline-block whitespace-nowrap rounded-full px-2.5 py-0.5 font-mono text-[9.5px] font-bold tracking-wider uppercase"
+            className="inline-block whitespace-nowrap rounded-full px-2.5 py-0.5 text-[10px] font-bold tracking-[0.08em] uppercase"
             style={{
               backgroundColor: product.accentBg,
               color: product.accentText,
@@ -113,11 +113,11 @@ function BestsellerPosterCard({
           >
             {product.badgeLabel ?? product.category}
           </span>
-          <span className="shrink-0 whitespace-nowrap rounded-xl border border-cream/20 bg-cream/10 px-2 py-0.5 text-right font-mono text-[9.5px] font-bold tracking-wide text-gold uppercase">
+          <span className="shrink-0 whitespace-nowrap rounded-xl border border-cream/20 bg-cream/10 px-2.5 py-0.5 text-right text-[10px] font-bold tracking-[0.06em] text-gold uppercase">
             {priceLabel}
           </span>
         </div>
-        <h3 className="mt-1 font-display text-xl leading-tight tracking-tight text-white uppercase">
+        <h3 className="mt-1 font-display text-[1.45rem] leading-[1.05] font-extrabold tracking-[-0.03em] text-white uppercase">
           {product.shortName}
         </h3>
       </div>
@@ -159,7 +159,7 @@ function BestsellerPosterCard({
         </div>
 
         {product.isConceptPhoto && (
-          <span className="absolute bottom-2 left-0 z-20 rounded-full bg-forest/90 px-2.5 py-0.5 font-mono text-[9px] font-bold tracking-wider text-cream/90 uppercase">
+          <span className="absolute bottom-2 left-0 z-20 rounded-full bg-forest/90 px-2.5 py-0.5 text-[10px] font-bold tracking-wider text-cream/90 uppercase">
             Concept
           </span>
         )}
@@ -167,7 +167,7 @@ function BestsellerPosterCard({
 
       {/* Bottom Details & Animated Size Selector */}
       <div className="relative z-10 flex flex-col gap-4">
-        <p className="text-xs leading-relaxed text-cream/80">
+        <p className="text-xs leading-relaxed text-cream/85">
           {product.description}
         </p>
 
@@ -184,7 +184,7 @@ function BestsellerPosterCard({
                 key={size}
                 type="button"
                 onClick={() => setSelectedSize(size)}
-                className={`relative min-h-[38px] rounded-full font-mono text-xs font-bold tracking-wider uppercase transition-colors ${
+                className={`relative min-h-[38px] rounded-full text-xs font-extrabold tracking-[0.1em] uppercase transition-colors ${
                   isActive ? "text-forest" : "text-cream/75 hover:text-cream"
                 }`}
               >

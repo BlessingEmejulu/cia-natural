@@ -17,10 +17,10 @@ export function Footer() {
                 className="h-14 w-auto object-contain"
               />
               <div>
-                <p className="font-display text-2xl tracking-tight text-cream uppercase">
+                <p className="font-display text-2xl font-extrabold tracking-[-0.03em] text-cream uppercase">
                   CIA <span className="text-gold">NATURAL</span>
                 </p>
-                <p className="font-mono text-xs font-bold tracking-wider text-lime uppercase">
+                <p className="font-accent text-sm font-semibold italic text-lime">
                   {BRAND.tagline}
                 </p>
               </div>
@@ -33,7 +33,7 @@ export function Footer() {
 
           {/* Drinks List */}
           <div className="md:col-span-3">
-            <h3 className="font-mono text-xs font-bold tracking-[0.16em] text-gold uppercase">
+            <h3 className="text-xs font-extrabold tracking-[0.14em] text-gold uppercase">
               Our Drinks
             </h3>
             <ul className="mt-4 space-y-2.5 text-sm text-cream/80">
@@ -52,7 +52,7 @@ export function Footer() {
 
           {/* Contact & Campus Info */}
           <div className="md:col-span-4">
-            <h3 className="font-mono text-xs font-bold tracking-[0.16em] text-gold uppercase">
+            <h3 className="text-xs font-extrabold tracking-[0.14em] text-gold uppercase">
               Order &amp; Location
             </h3>
             <ul className="mt-4 space-y-3 text-sm text-cream/85">
@@ -84,7 +84,7 @@ export function Footer() {
           <p>
             © {new Date().getFullYear()} {BRAND.name}. All rights reserved.
           </p>
-          <p className="font-mono text-[11px] tracking-wider uppercase">
+          <p className="text-[11px] font-semibold tracking-[0.12em] uppercase">
             35cl &amp; 50cl · {BRAND.location}
           </p>
         </div>

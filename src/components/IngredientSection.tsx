@@ -41,10 +41,10 @@ export function IngredientSection() {
             transition={{ duration: 0.55 }}
             className="lg:col-span-7"
           >
-            <span className="inline-block rounded-full bg-teal px-3.5 py-1 font-mono text-[11px] font-bold tracking-[0.16em] text-cream uppercase">
-              Real Pantry Craft
+            <span className="font-accent inline-block rounded-full bg-teal px-4 py-1 text-sm font-semibold italic text-cream">
+              Real pantry craft
             </span>
-            <h2 className="mt-3 font-display text-3xl leading-[1.02] tracking-tight text-forest uppercase sm:text-5xl lg:text-[3.4rem]">
+            <h2 className="mt-3 font-display text-3xl leading-[0.98] font-extrabold tracking-[-0.035em] text-forest uppercase sm:text-5xl lg:text-[3.7rem]">
               HONEST INGREDIENTS. BOLD FLAVOUR.
             </h2>
           </motion.div>
@@ -108,7 +108,7 @@ function IngredientEditorialCard({
             className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
           />
           <span
-            className="absolute top-3.5 left-3.5 rounded-full px-3 py-1 font-mono text-[10px] font-bold tracking-wider uppercase shadow-sm"
+            className="absolute top-3.5 left-3.5 rounded-full px-3 py-1 text-[10px] font-bold tracking-[0.08em] uppercase shadow-sm"
             style={{
               backgroundColor: item.accentColor,
               color: item.tagColor,
@@ -121,10 +121,10 @@ function IngredientEditorialCard({
         {/* Editorial Sensory Copy */}
         <div className="flex flex-col justify-between p-6 sm:col-span-7 sm:p-7">
           <div>
-            <p className="font-mono text-[11px] font-bold tracking-[0.14em] text-teal uppercase">
+            <p className="font-accent text-sm font-semibold italic text-teal">
               {item.localNote}
             </p>
-            <h3 className="mt-1.5 font-display text-2xl text-forest uppercase">
+            <h3 className="mt-1 font-display text-2xl font-extrabold tracking-[-0.03em] text-forest uppercase sm:text-[1.7rem]">
               {item.name}
             </h3>
             <p className="mt-2.5 text-sm leading-relaxed text-forest/75">
@@ -136,7 +136,7 @@ function IngredientEditorialCard({
             {item.usedIn.map((drink) => (
               <span
                 key={drink}
-                className="rounded-full border border-forest/15 bg-white px-2.5 py-1 font-mono text-[10px] font-bold tracking-wide text-forest uppercase"
+                className="rounded-full border border-forest/15 bg-white px-2.5 py-1 text-[10px] font-bold tracking-[0.06em] text-forest uppercase"
               >
                 {drink}
               </span>

@@ -22,10 +22,10 @@ export function FlavourShowcase({ onSelectFlavour }: FlavourShowcaseProps) {
           transition={{ duration: 0.55 }}
           className="mx-auto max-w-2xl text-center"
         >
-          <span className="inline-block rounded-full bg-gold/35 px-3.5 py-1 font-mono text-[11px] font-bold tracking-[0.16em] text-forest uppercase">
-            Four Signature Chills
+          <span className="font-accent inline-block rounded-full bg-gold/35 px-4 py-1 text-sm font-semibold italic text-forest">
+            Four signature chills
           </span>
-          <h2 className="mt-3 font-display text-3xl tracking-tight text-forest uppercase sm:text-5xl lg:text-[3.4rem]">
+          <h2 className="mt-3 font-display text-3xl leading-[0.98] font-extrabold tracking-[-0.035em] text-forest uppercase sm:text-5xl lg:text-[3.7rem]">
             EXPLORE OUR FLAVOURS.
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-forest/75 sm:text-base">
@@ -123,7 +123,7 @@ function FlavourCircleCard({
 
         {/* Concept photography tag strictly for Zobo as specified */}
         {product.isConceptPhoto && (
-          <span className="absolute top-3 left-3 z-20 rounded-full bg-forest/85 px-2.5 py-0.5 font-mono text-[9px] font-bold tracking-wider text-cream uppercase backdrop-blur-xs">
+          <span className="absolute top-3 left-3 z-20 rounded-full bg-forest/85 px-2.5 py-0.5 text-[10px] font-bold tracking-wider text-cream uppercase backdrop-blur-xs">
             Concept Photo
           </span>
         )}
@@ -131,15 +131,15 @@ function FlavourCircleCard({
 
       {/* Reference A Bracketed Uppercase Label */}
       <div className="mt-5 flex flex-col items-center">
-        <span className="inline-flex items-center gap-1.5 font-mono text-sm font-bold tracking-[0.1em] text-forest uppercase transition-colors group-hover:text-coral">
-          <span className="text-forest/40">[</span>
+        <span className="inline-flex items-center gap-1.5 font-display text-base font-extrabold tracking-[-0.01em] text-forest uppercase transition-colors group-hover:text-coral">
+          <span className="font-sans font-medium text-forest/35">[</span>
           {product.bracketLabel}
-          <span className="text-forest/40">]</span>
+          <span className="font-sans font-medium text-forest/35">]</span>
         </span>
-        <p className="mt-1.5 max-w-[230px] text-xs leading-relaxed text-forest/75">
+        <p className="font-accent mt-1.5 max-w-[240px] text-[13px] leading-snug italic text-forest/80">
           {product.tagline}
         </p>
-        <span className="mt-2.5 inline-flex items-center gap-1 text-[11px] font-extrabold tracking-wider text-teal uppercase opacity-80 transition-all group-hover:translate-x-0.5 group-hover:text-coral group-hover:opacity-100">
+        <span className="mt-2.5 inline-flex items-center gap-1 text-[11px] font-extrabold tracking-[0.1em] text-teal uppercase opacity-85 transition-all group-hover:translate-x-0.5 group-hover:text-coral group-hover:opacity-100">
           Pick this flavour
           <ArrowUpRight className="h-3.5 w-3.5" />
         </span>

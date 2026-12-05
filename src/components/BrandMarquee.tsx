@@ -24,7 +24,7 @@ export function BrandMarquee() {
         {repeated.map((label, idx) => (
           <span
             key={`${label}-${idx}`}
-            className={`inline-flex shrink-0 items-center gap-2 rounded-full px-4 py-1.5 font-mono text-[11px] font-bold tracking-[0.12em] uppercase shadow-xs sm:px-5 sm:py-2 sm:text-xs ${
+            className={`inline-flex shrink-0 items-center gap-2 rounded-full px-4 py-1.5 text-[11px] font-bold tracking-[0.12em] uppercase shadow-xs sm:px-5 sm:py-2 sm:text-xs ${
               PILL_STYLES[idx % PILL_STYLES.length]
             }`}
           >

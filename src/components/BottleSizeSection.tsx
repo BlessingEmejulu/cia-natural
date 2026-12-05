@@ -26,10 +26,10 @@ export function BottleSizeSection({ onPickSize }: BottleSizeSectionProps) {
           transition={{ duration: 0.55 }}
           className="mx-auto max-w-2xl text-center"
         >
-          <span className="inline-block rounded-full bg-lime/45 px-3.5 py-1 font-mono text-[11px] font-bold tracking-[0.16em] text-forest uppercase">
-            Two Real Bottles
+          <span className="font-accent inline-block rounded-full bg-lime/45 px-4 py-1 text-sm font-semibold italic text-forest">
+            Two real bottles
           </span>
-          <h2 className="mt-3 font-display text-3xl tracking-tight text-forest uppercase sm:text-5xl lg:text-[3.4rem]">
+          <h2 className="mt-3 font-display text-3xl leading-[0.98] font-extrabold tracking-[-0.035em] text-forest uppercase sm:text-5xl lg:text-[3.7rem]">
             YOUR SIP. YOUR SIZE.
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-forest/75 sm:text-base">
@@ -62,21 +62,21 @@ export function BottleSizeSection({ onPickSize }: BottleSizeSectionProps) {
 
             <div className="relative z-10 flex items-center justify-between gap-3">
               <div>
-                <span className="inline-flex items-center gap-2 rounded-full bg-teal/10 px-3 py-1 font-mono text-xs font-bold tracking-wider text-teal uppercase">
+                <span className="inline-flex items-center gap-2 rounded-full bg-teal/10 px-3 py-1 text-xs font-bold tracking-[0.08em] text-teal uppercase">
                   <span
                     className="h-2.5 w-2.5 rounded-full"
                     style={{ backgroundColor: size35.capHex }}
                   />
                   {size35.capColor}
                 </span>
-                <h3 className="mt-2 font-display text-3xl text-forest uppercase sm:text-4xl">
+                <h3 className="mt-2 font-display text-4xl font-extrabold tracking-[-0.035em] text-forest uppercase sm:text-5xl">
                   35CL
                 </h3>
-                <p className="text-xs font-bold tracking-wider text-forest/65 uppercase">
+                <p className="font-accent text-sm font-medium italic text-forest/70">
                   {size35.subtitle}
                 </p>
               </div>
-              <span className="rounded-2xl bg-cream px-3 py-1.5 font-mono text-[11px] font-bold text-forest uppercase">
+              <span className="rounded-2xl bg-cream px-3 py-1.5 text-[11px] font-bold tracking-[0.08em] text-forest uppercase">
                 Slim Ribbed
               </span>
             </div>
@@ -147,21 +147,21 @@ export function BottleSizeSection({ onPickSize }: BottleSizeSectionProps) {
 
             <div className="relative z-10 flex items-center justify-between gap-3">
               <div>
-                <span className="inline-flex items-center gap-2 rounded-full bg-forest/10 px-3 py-1 font-mono text-xs font-bold tracking-wider text-forest uppercase">
+                <span className="inline-flex items-center gap-2 rounded-full bg-forest/10 px-3 py-1 text-xs font-bold tracking-[0.08em] text-forest uppercase">
                   <span
                     className="h-2.5 w-2.5 rounded-full"
                     style={{ backgroundColor: size50.capHex }}
                   />
                   {size50.capColor}
                 </span>
-                <h3 className="mt-2 font-display text-3xl text-forest uppercase sm:text-4xl">
+                <h3 className="mt-2 font-display text-4xl font-extrabold tracking-[-0.035em] text-forest uppercase sm:text-5xl">
                   50CL
                 </h3>
-                <p className="text-xs font-bold tracking-wider text-forest/65 uppercase">
+                <p className="font-accent text-sm font-medium italic text-forest/70">
                   {size50.subtitle}
                 </p>
               </div>
-              <span className="inline-flex items-center gap-1 rounded-2xl bg-coral px-3 py-1.5 font-mono text-[11px] font-bold text-cream uppercase">
+              <span className="inline-flex items-center gap-1 rounded-2xl bg-coral px-3 py-1.5 text-[11px] font-bold tracking-[0.08em] text-cream uppercase">
                 <Sparkles className="h-3 w-3 text-gold" />
                 Most Popular
               </span>
@@ -230,10 +230,10 @@ export function BottleSizeSection({ onPickSize }: BottleSizeSectionProps) {
               />
             </div>
             <div className="p-6 sm:p-8 lg:col-span-5 lg:p-10">
-              <span className="inline-block rounded-full bg-gold px-3 py-1 font-mono text-[10px] font-bold tracking-[0.16em] text-forest uppercase">
-                Shake &amp; Take Ritual
+              <span className="font-accent inline-block rounded-full bg-gold px-3.5 py-1 text-xs font-semibold italic text-forest">
+                Shake &amp; take ritual
               </span>
-              <h3 className="mt-3 font-display text-2xl leading-tight text-forest uppercase sm:text-3xl">
+              <h3 className="mt-3 font-display text-2xl leading-[1.02] font-extrabold tracking-[-0.035em] text-forest uppercase sm:text-3xl">
                 SERVED ICE-COLD. NEVER WATERED DOWN.
               </h3>
               <p className="mt-3 text-sm leading-relaxed text-forest/75">

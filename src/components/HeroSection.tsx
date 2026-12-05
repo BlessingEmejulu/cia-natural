@@ -48,11 +48,11 @@ export function HeroSection() {
           transition={{ duration: 0.45 }}
           className="mb-3 flex flex-wrap items-center justify-center gap-2 sm:mb-4"
         >
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-cream/30 bg-cream/10 px-3.5 py-1 font-mono text-[11px] font-bold tracking-[0.14em] text-cream uppercase backdrop-blur-xs">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-cream/30 bg-cream/10 px-3.5 py-1 text-[11px] font-bold tracking-[0.12em] text-cream uppercase backdrop-blur-xs">
             <MapPin className="h-3.5 w-3.5 text-gold" />
             {BRAND.location}
           </span>
-          <span className="hidden items-center gap-1.5 rounded-full border border-cream/30 bg-cream/10 px-3.5 py-1 font-mono text-[11px] font-bold tracking-[0.14em] text-cream uppercase backdrop-blur-xs sm:inline-flex">
+          <span className="hidden items-center gap-1.5 rounded-full border border-cream/30 bg-cream/10 px-3.5 py-1 text-[11px] font-bold tracking-[0.12em] text-cream uppercase backdrop-blur-xs sm:inline-flex">
             <Sparkles className="h-3.5 w-3.5 text-lime" />
             Tigernut Blends &amp; Spicy Zobo
           </span>
@@ -88,7 +88,7 @@ export function HeroSection() {
 
           <h1
             aria-label="GOODNESS IN EVERY SIP."
-            className="font-display text-[clamp(2.55rem,9.2vw,6.9rem)] leading-[0.9] tracking-[-0.03em] text-white uppercase drop-shadow-[0_6px_22px_rgba(120,25,18,0.22)]"
+            className="font-display text-[clamp(2.8rem,9.8vw,7.4rem)] leading-[0.88] font-extrabold tracking-[-0.04em] text-white uppercase drop-shadow-[0_6px_22px_rgba(120,25,18,0.22)]"
           >
             {HEADLINE_WORDS.map((word, idx) => (
               <motion.span
@@ -117,6 +117,9 @@ export function HeroSection() {
             transition={{ duration: 0.65, delay: 0.28 }}
             className="relative z-30 order-2 flex flex-col items-center pb-8 text-center lg:order-1 lg:col-span-3 lg:items-start lg:pb-16 lg:text-left"
           >
+            <span className="font-accent mb-1.5 text-base font-semibold italic text-gold sm:text-lg">
+              Creamy, chilled &amp; real —
+            </span>
             <p className="max-w-xs text-sm leading-relaxed font-medium text-cream/95 sm:text-base">
               Discover our collection of creamy tigernut blends and bold,
               refreshing zobo drinks.
@@ -156,21 +159,21 @@ export function HeroSection() {
                       d="M 60, 60 m -42, 0 a 42,42 0 1,1 84,0 a 42,42 0 1,1 -84,0"
                     />
                   </defs>
-                  <text className="fill-current font-mono text-[10.5px] font-bold tracking-[0.21em] uppercase">
+                  <text className="fill-current font-sans text-[10.5px] font-bold tracking-[0.2em] uppercase">
                     <textPath href="#ciaSealCircle" startOffset="0%">
                       100% NATURAL • SHAKE &amp; TAKE • CHILLED •
                     </textPath>
                   </text>
                 </svg>
-                <span className="absolute flex h-11 w-11 items-center justify-center rounded-full bg-cream font-display text-xs text-teal shadow-md">
+                <span className="absolute flex h-11 w-11 items-center justify-center rounded-full bg-cream font-display text-xs font-extrabold text-teal shadow-md">
                   CIA
                 </span>
               </div>
               <div className="text-left">
-                <p className="font-mono text-[11px] font-bold tracking-widest text-gold uppercase">
+                <p className="font-accent text-sm font-semibold italic text-gold">
                   Chilled Fresh
                 </p>
-                <p className="text-xs text-cream/85">35cl &amp; 50cl Bottles</p>
+                <p className="text-xs font-medium text-cream/85">35cl &amp; 50cl Bottles</p>
               </div>
             </div>
           </motion.div>
@@ -257,10 +260,10 @@ export function HeroSection() {
             className="relative z-30 order-3 hidden flex-col items-end pb-16 text-right lg:col-span-3 lg:flex"
           >
             <div className="mb-5 flex flex-col items-end gap-1.5">
-              <span className="rounded-full bg-gold px-3 py-1 font-mono text-[11px] font-bold tracking-wider text-forest uppercase shadow-sm">
+              <span className="rounded-full bg-gold px-3.5 py-1 text-[11px] font-extrabold tracking-[0.1em] text-forest uppercase shadow-sm">
                 4 Signature Flavours
               </span>
-              <span className="text-xs font-medium text-cream/85">
+              <span className="font-accent text-sm font-medium italic text-cream/90">
                 Keep Frozen · Shake &amp; Take
               </span>
             </div>

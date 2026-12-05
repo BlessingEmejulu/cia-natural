@@ -11,9 +11,10 @@
   --color-coral-deep: #C4463B;
   --color-forest: #263B31;
 
-  --font-display: var(--font-archivo-black), Impact, "Arial Black", sans-serif;
-  --font-sans: var(--font-jakarta), system-ui, -apple-system, sans-serif;
-  --font-mono: var(--font-space-mono), ui-monospace, monospace;
+  --font-display: var(--font-bricolage), system-ui, sans-serif;
+  --font-accent: var(--font-fraunces), Georgia, serif;
+  --font-sans: var(--font-outfit), system-ui, -apple-system, sans-serif;
+  --font-paragraph: var(--font-poppins), system-ui, -apple-system, sans-serif;
 }
 
 :root {
@@ -39,6 +40,24 @@ body {
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+@layer base {
+  p {
+    font-family: var(--font-paragraph);
+  }
+}
+
+/* Ensure display headlines & product titles always carry bold 800 weight & tight expressive tracking */
+.font-display {
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.font-accent {
+  font-family: var(--font-accent);
+  font-variation-settings: "SOFT" 80, "WONK" 1;
 }
 
 ::selection {

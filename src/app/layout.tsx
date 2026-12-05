@@ -1,26 +1,34 @@
 import type { Metadata } from "next";
-import { Archivo_Black, Plus_Jakarta_Sans, Space_Mono } from "next/font/google";
+import { Bricolage_Grotesque, Fraunces, Outfit, Poppins } from "next/font/google";
 import { MotionProvider } from "@/components/MotionProvider";
 import "./globals.css";
 
-const archivoBlack = Archivo_Black({
-  weight: "400",
+const bricolageGrotesque = Bricolage_Grotesque({
+  weight: ["700", "800"],
   subsets: ["latin"],
-  variable: "--font-archivo-black",
+  variable: "--font-bricolage",
   display: "swap",
 });
 
-const plusJakartaSans = Plus_Jakarta_Sans({
+const fraunces = Fraunces({
+  weight: ["500", "600", "700"],
+  style: ["normal", "italic"],
+  subsets: ["latin"],
+  variable: "--font-fraunces",
+  display: "swap",
+});
+
+const outfit = Outfit({
   weight: ["400", "500", "600", "700", "800"],
   subsets: ["latin"],
-  variable: "--font-jakarta",
+  variable: "--font-outfit",
   display: "swap",
 });
 
-const spaceMono = Space_Mono({
-  weight: ["400", "700"],
+const poppins = Poppins({
+  weight: ["400", "500", "600"],
   subsets: ["latin"],
-  variable: "--font-space-mono",
+  variable: "--font-poppins",
   display: "swap",
 });
 
@@ -46,9 +54,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${archivoBlack.variable} ${plusJakartaSans.variable} ${spaceMono.variable}`}
+      className={`${bricolageGrotesque.variable} ${fraunces.variable} ${outfit.variable} ${poppins.variable}`}
     >
-      <body className="bg-cream text-forest antialiased selection:bg-coral selection:text-cream">
+      <body className="bg-cream font-sans text-forest antialiased selection:bg-coral selection:text-cream">
         <MotionProvider>{children}</MotionProvider>
       </body>
     </html>
