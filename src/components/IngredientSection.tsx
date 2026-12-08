@@ -105,6 +105,9 @@ function IngredientEditorialCard({
           <img
             src={item.image}
             alt={`${item.name} — ${item.localNote}`}
+            width={720}
+            height={720}
+            loading="lazy"
             className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
           />
           <span

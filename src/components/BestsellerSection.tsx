@@ -137,6 +137,9 @@ function BestsellerPosterCard({
             key={`${product.id}-${selectedSize}`}
             src={activeImage}
             alt={`${product.name} (${selectedSize})`}
+            width={240}
+            height={520}
+            loading="lazy"
             initial={{ opacity: 0, y: 14, scale: 0.92 }}
             animate={{
               opacity: 1,
@@ -154,6 +157,9 @@ function BestsellerPosterCard({
           <img
             src={product.ingredientAccentImage}
             alt={product.ingredientAccentAlt}
+            width={48}
+            height={48}
+            loading="lazy"
             className="h-full w-full object-cover"
           />
         </div>

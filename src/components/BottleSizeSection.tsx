@@ -95,6 +95,9 @@ export function BottleSizeSection({ onPickSize }: BottleSizeSectionProps) {
                 transition={{ type: "spring", stiffness: 220, damping: 20 }}
                 src={size35.imageCutout}
                 alt="Cia Natural 35cl slim ribbed plastic bottle with blue cap"
+                width={341}
+                height={1020}
+                loading="lazy"
                 className="relative z-10 h-[84%] w-auto object-contain drop-shadow-[0_20px_28px_rgba(38,59,49,0.22)]"
               />
             </div>
@@ -181,6 +184,9 @@ export function BottleSizeSection({ onPickSize }: BottleSizeSectionProps) {
                 transition={{ type: "spring", stiffness: 220, damping: 20 }}
                 src={size50.imageCutout}
                 alt="Cia Natural 50cl larger rounded plastic bottle with black cap"
+                width={479}
+                height={1020}
+                loading="lazy"
                 className="relative z-10 h-[96%] w-auto object-contain drop-shadow-[0_22px_30px_rgba(38,59,49,0.24)]"
               />
             </div>
@@ -224,8 +230,11 @@ export function BottleSizeSection({ onPickSize }: BottleSizeSectionProps) {
           <div className="grid grid-cols-1 items-center lg:grid-cols-12">
             <div className="relative aspect-[16/10] w-full overflow-hidden lg:col-span-7 lg:aspect-[16/9]">
               <img
-                src="/images/products/bottle-35cl-splash.jpg"
+                src="/images/products/bottle-35cl-splash.webp"
                 alt="Cia Natural 35cl bottle in motion with creamy tigernut milk splash and floating tigernuts"
+                width={1400}
+                height={781}
+                loading="lazy"
                 className="h-full w-full object-cover"
               />
             </div>

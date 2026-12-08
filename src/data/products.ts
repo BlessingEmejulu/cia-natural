@@ -10,7 +10,6 @@ export interface BottleSizeSpec {
   bottleStyle: string;
   bestFor: string;
   imageCutout: string;
-  imageStudio: string;
   pricePlaceholder: string;
   highlights: string[];
 }
@@ -63,8 +62,7 @@ export const BOTTLE_SIZES: Record<BottleSizeId, BottleSizeSpec> = {
     capHex: "#1E40AF",
     bottleStyle: "Slim ribbed grip bottle",
     bestFor: "Between lectures, quick campus strolls, and chilled solo refreshment.",
-    imageCutout: "/images/products/bottle-35cl-cutout.png",
-    imageStudio: "/images/products/bottle-35cl-studio.jpg",
+    imageCutout: "/images/products/bottle-35cl-cutout.webp",
     pricePlaceholder: "Ask price on WhatsApp",
     highlights: [
       "Signature blue screw cap",
@@ -81,8 +79,7 @@ export const BOTTLE_SIZES: Record<BottleSizeId, BottleSizeSpec> = {
     capHex: "#18181B",
     bottleStyle: "Generous rounded classic bottle",
     bestFor: "Long study sessions, sharing with friends, and stocking the hostel freezer.",
-    imageCutout: "/images/products/bottle-50cl-cutout.png",
-    imageStudio: "/images/products/bottle-50cl-studio.jpg",
+    imageCutout: "/images/products/bottle-50cl-cutout.webp",
     pricePlaceholder: "Ask price on WhatsApp",
     highlights: [
       "Signature matte black screw cap",
@@ -108,10 +105,10 @@ export const PRODUCTS: ProductItem[] = [
     accentText: "#263B31",
     badgeLabel: "Campus Classic",
     images: {
-      "35cl": "/images/products/bottle-35cl-cutout.png",
-      "50cl": "/images/products/bottle-50cl-cutout.png",
+      "35cl": "/images/products/bottle-35cl-cutout.webp",
+      "50cl": "/images/products/bottle-50cl-cutout.webp",
     },
-    ingredientAccentImage: "/images/ingredients/tigernuts.jpg",
+    ingredientAccentImage: "/images/ingredients/tigernuts.webp",
     ingredientAccentAlt: "Fresh golden tigernuts with creamy milk splash",
     pricePlaceholders: {
       "35cl": "Price on request",
@@ -133,10 +130,10 @@ export const PRODUCTS: ProductItem[] = [
     accentText: "#263B31",
     badgeLabel: "Creamy Favourite",
     images: {
-      "35cl": "/images/products/bottle-35cl-cutout.png",
-      "50cl": "/images/products/bottle-50cl-cutout.png",
+      "35cl": "/images/products/bottle-35cl-cutout.webp",
+      "50cl": "/images/products/bottle-50cl-cutout.webp",
     },
-    ingredientAccentImage: "/images/ingredients/bananas.jpg",
+    ingredientAccentImage: "/images/ingredients/bananas.webp",
     ingredientAccentAlt: "Fresh ripe yellow bananas with creamy swirl",
     pricePlaceholders: {
       "35cl": "Price on request",
@@ -155,13 +152,13 @@ export const PRODUCTS: ProductItem[] = [
     flavourNotes: ["Fresh Ginger", "Zesty Kick", "Smooth Cream"],
     accentBg: "#E8846B",
     accentRing: "#D95B50",
-    accentText: "#FFFFFF",
+    accentText: "#263B31",
     badgeLabel: "Bold Zing",
     images: {
-      "35cl": "/images/products/bottle-35cl-cutout.png",
-      "50cl": "/images/products/bottle-50cl-cutout.png",
+      "35cl": "/images/products/bottle-35cl-cutout.webp",
+      "50cl": "/images/products/bottle-50cl-cutout.webp",
     },
-    ingredientAccentImage: "/images/ingredients/ginger.jpg",
+    ingredientAccentImage: "/images/ingredients/ginger.webp",
     ingredientAccentAlt: "Fresh sliced golden ginger root with water droplets",
     pricePlaceholders: {
       "35cl": "Price on request",
@@ -184,10 +181,10 @@ export const PRODUCTS: ProductItem[] = [
     badgeLabel: "Ruby Refresher",
     isConceptPhoto: true,
     images: {
-      "35cl": "/images/products/zobo-concept-cutout.png",
-      "50cl": "/images/products/zobo-concept-cutout.png",
+      "35cl": "/images/products/zobo-concept-cutout.webp",
+      "50cl": "/images/products/zobo-concept-cutout.webp",
     },
-    ingredientAccentImage: "/images/ingredients/hibiscus.jpg",
+    ingredientAccentImage: "/images/ingredients/hibiscus.webp",
     ingredientAccentAlt: "Deep ruby dried and fresh hibiscus flowers",
     pricePlaceholders: {
       "35cl": "Price on request",
@@ -204,7 +201,7 @@ export const INGREDIENTS: IngredientStory[] = [
     role: "The Creamy Heart",
     sensoryNote:
       "Carefully washed, soaked, and blended fresh to deliver our unmistakable smooth, nutty richness in every bottle.",
-    image: "/images/ingredients/tigernuts.jpg",
+    image: "/images/ingredients/tigernuts.webp",
     accentColor: "#F0C46A",
     tagColor: "#263B31",
     usedIn: ["Plain Tigernut", "Banana Blend", "Spicy Tigernut"],
@@ -216,7 +213,7 @@ export const INGREDIENTS: IngredientStory[] = [
     role: "Velvety Natural Sweetness",
     sensoryNote:
       "Picked sweet and blended smooth for a lush, tropical creaminess that elevates our Banana Blend without heaviness.",
-    image: "/images/ingredients/bananas.jpg",
+    image: "/images/ingredients/bananas.webp",
     accentColor: "#B9C96A",
     tagColor: "#263B31",
     usedIn: ["Banana Blend"],
@@ -228,7 +225,7 @@ export const INGREDIENTS: IngredientStory[] = [
     role: "The Signature Kick",
     sensoryNote:
       "Bright, peppery, and aromatic — layered in fresh to give both Spicy Tigernut and Spicy Zobo their crisp, lively finish.",
-    image: "/images/ingredients/ginger.jpg",
+    image: "/images/ingredients/ginger.webp",
     accentColor: "#F0C46A",
     tagColor: "#263B31",
     usedIn: ["Spicy Tigernut", "Spicy Zobo"],
@@ -240,9 +237,9 @@ export const INGREDIENTS: IngredientStory[] = [
     role: "Bold Colour & Tang",
     sensoryNote:
       "Rich crimson calyces steeped slowly for an intensely floral aroma, jewel-toned colour, and crisp tartness best served ice-cold.",
-    image: "/images/ingredients/hibiscus.jpg",
-    accentColor: "#D95B50",
-    tagColor: "#F8F3E9",
+    image: "/images/ingredients/hibiscus.webp",
+    accentColor: "#B93E33",
+    tagColor: "#FFFFFF",
     usedIn: ["Spicy Zobo"],
   },
 ];

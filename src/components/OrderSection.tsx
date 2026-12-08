@@ -167,6 +167,9 @@ export function OrderSection({
                     key={`${activeProduct.id}-${watchedSize}`}
                     src={activeProduct.images[watchedSize]}
                     alt={`${activeProduct.name} ${watchedSize}`}
+                    width={479}
+                    height={1020}
+                    loading="lazy"
                     initial={{ opacity: 0, y: 18, scale: 0.9, rotate: -6 }}
                     animate={{ opacity: 1, y: 0, scale: 1, rotate: -3 }}
                     exit={{ opacity: 0, y: -16, scale: 0.92, rotate: 6 }}
@@ -218,14 +221,14 @@ export function OrderSection({
             <form
               onSubmit={handleSubmit(onSubmit)}
               noValidate
-              className="rounded-[2.5rem] bg-coral p-6 text-cream shadow-[0_28px_60px_rgba(217,91,80,0.28)] sm:p-8 lg:p-10"
+              className="rounded-[2.5rem] bg-[#B93E33] p-6 text-white shadow-[0_28px_60px_rgba(185,62,51,0.3)] sm:p-8 lg:p-10"
             >
               <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                 {/* Customer Name */}
                 <div className="sm:col-span-2">
                   <label
                     htmlFor="customerName"
-                    className="mb-1.5 block text-xs font-bold tracking-[0.1em] text-cream uppercase"
+                    className="mb-1.5 block text-xs font-bold tracking-[0.1em] text-white uppercase"
                   >
                     Your Name *
                   </label>
@@ -235,10 +238,13 @@ export function OrderSection({
                     placeholder="e.g. Chidi Okafor"
                     autoComplete="name"
                     {...register("customerName")}
-                    className="min-h-[50px] w-full rounded-2xl border-2 border-transparent bg-cream px-4 py-3 text-sm font-semibold text-forest placeholder:text-forest/45 focus:border-gold focus:outline-none"
+                    className="min-h-[50px] w-full rounded-2xl border-2 border-transparent bg-cream px-4 py-3 text-sm font-semibold text-forest placeholder:text-forest/50 focus-visible:border-gold focus-visible:ring-2 focus-visible:ring-gold focus-visible:outline-none"
                   />
                   {errors.customerName && (
-                    <p role="alert" className="mt-1.5 text-xs font-bold text-gold">
+                    <p
+                      role="alert"
+                      className="mt-2 inline-flex rounded-lg bg-forest px-2.5 py-1 text-xs font-bold text-gold shadow-xs"
+                    >
                       {errors.customerName.message}
                     </p>
                   )}
@@ -248,14 +254,14 @@ export function OrderSection({
                 <div className="sm:col-span-2">
                   <label
                     htmlFor="productId"
-                    className="mb-1.5 block text-xs font-bold tracking-[0.1em] text-cream uppercase"
+                    className="mb-1.5 block text-xs font-bold tracking-[0.1em] text-white uppercase"
                   >
                     Choose Your Drink *
                   </label>
                   <select
                     id="productId"
                     {...register("productId")}
-                    className="min-h-[50px] w-full rounded-2xl border-2 border-transparent bg-cream px-4 py-3 text-sm font-bold text-forest focus:border-gold focus:outline-none"
+                    className="min-h-[50px] w-full rounded-2xl border-2 border-transparent bg-cream px-4 py-3 text-sm font-bold text-forest focus-visible:border-gold focus-visible:ring-2 focus-visible:ring-gold focus-visible:outline-none"
                   >
                     {PRODUCTS.map((p) => (
                       <option key={p.id} value={p.id}>
@@ -264,7 +270,10 @@ export function OrderSection({
                     ))}
                   </select>
                   {errors.productId && (
-                    <p role="alert" className="mt-1.5 text-xs font-bold text-gold">
+                    <p
+                      role="alert"
+                      className="mt-2 inline-flex rounded-lg bg-forest px-2.5 py-1 text-xs font-bold text-gold shadow-xs"
+                    >
                       {errors.productId.message}
                     </p>
                   )}
@@ -272,10 +281,10 @@ export function OrderSection({
 
                 {/* Animated Bottle Size Selector */}
                 <div>
-                  <span className="mb-1.5 block text-xs font-bold tracking-[0.1em] text-cream uppercase">
+                  <span className="mb-1.5 block text-xs font-bold tracking-[0.1em] text-white uppercase">
                     Bottle Size *
                   </span>
-                  <div className="grid grid-cols-2 gap-1.5 rounded-2xl bg-forest/20 p-1.5">
+                  <div className="grid grid-cols-2 gap-1.5 rounded-2xl bg-forest/30 p-1.5">
                     {(["35cl", "50cl"] as BottleSizeId[]).map((size) => {
                       const active = watchedSize === size;
                       return (
@@ -285,10 +294,10 @@ export function OrderSection({
                           onClick={() =>
                             setValue("size", size, { shouldValidate: true })
                           }
-                          className={`relative min-h-[42px] rounded-xl text-xs font-extrabold tracking-[0.08em] uppercase transition-colors ${
+                          className={`relative min-h-[42px] rounded-xl text-xs font-extrabold tracking-[0.08em] uppercase transition-colors focus-visible:ring-2 focus-visible:ring-white focus-visible:outline-none ${
                             active
                               ? "text-forest"
-                              : "text-cream/85 hover:text-white"
+                              : "text-white/90 hover:text-white"
                           }`}
                         >
                           {active && (
@@ -318,7 +327,7 @@ export function OrderSection({
                 <div>
                   <label
                     htmlFor="quantity"
-                    className="mb-1.5 block text-xs font-bold tracking-[0.1em] text-cream uppercase"
+                    className="mb-1.5 block text-xs font-bold tracking-[0.1em] text-white uppercase"
                   >
                     Quantity *
                   </label>
@@ -327,7 +336,7 @@ export function OrderSection({
                       type="button"
                       onClick={() => adjustQuantity(-1)}
                       aria-label="Decrease bottle quantity"
-                      className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-cream-deep text-forest transition-colors hover:bg-gold"
+                      className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-cream-deep text-forest transition-colors hover:bg-gold focus-visible:ring-2 focus-visible:ring-teal focus-visible:outline-none"
                     >
                       <Minus className="h-4 w-4" />
                     </button>
@@ -337,19 +346,22 @@ export function OrderSection({
                       min={1}
                       max={100}
                       {...register("quantity", { valueAsNumber: true })}
-                      className="w-16 bg-transparent text-center font-display text-lg font-extrabold text-forest focus:outline-none"
+                      className="w-16 [appearance:textfield] rounded-lg bg-transparent text-center font-display text-lg font-extrabold text-forest focus-visible:ring-2 focus-visible:ring-teal focus-visible:outline-none [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
                     />
                     <button
                       type="button"
                       onClick={() => adjustQuantity(1)}
                       aria-label="Increase bottle quantity"
-                      className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-cream-deep text-forest transition-colors hover:bg-gold"
+                      className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-cream-deep text-forest transition-colors hover:bg-gold focus-visible:ring-2 focus-visible:ring-teal focus-visible:outline-none"
                     >
                       <Plus className="h-4 w-4" />
                     </button>
                   </div>
                   {errors.quantity && (
-                    <p role="alert" className="mt-1.5 text-xs font-bold text-gold">
+                    <p
+                      role="alert"
+                      className="mt-2 inline-flex rounded-lg bg-forest px-2.5 py-1 text-xs font-bold text-gold shadow-xs"
+                    >
                       {errors.quantity.message}
                     </p>
                   )}
@@ -359,7 +371,7 @@ export function OrderSection({
                 <div className="sm:col-span-2">
                   <label
                     htmlFor="message"
-                    className="mb-1.5 block text-xs font-bold tracking-[0.1em] text-cream uppercase"
+                    className="mb-1.5 block text-xs font-bold tracking-[0.1em] text-white uppercase"
                   >
                     Optional Note (Hostel / Pickup Time / Mixed Flavours)
                   </label>
@@ -368,10 +380,13 @@ export function OrderSection({
                     rows={3}
                     placeholder="e.g. Deliver to School Gate around 4pm, extra chilled please!"
                     {...register("message")}
-                    className="w-full rounded-2xl border-2 border-transparent bg-cream px-4 py-3 text-sm font-medium text-forest placeholder:text-forest/45 focus:border-gold focus:outline-none"
+                    className="w-full rounded-2xl border-2 border-transparent bg-cream px-4 py-3 text-sm font-medium text-forest placeholder:text-forest/50 focus-visible:border-gold focus-visible:ring-2 focus-visible:ring-gold focus-visible:outline-none"
                   />
                   {errors.message && (
-                    <p role="alert" className="mt-1.5 text-xs font-bold text-gold">
+                    <p
+                      role="alert"
+                      className="mt-2 inline-flex rounded-lg bg-forest px-2.5 py-1 text-xs font-bold text-gold shadow-xs"
+                    >
                       {errors.message.message}
                     </p>
                   )}
@@ -379,11 +394,11 @@ export function OrderSection({
               </div>
 
               {/* Compact Message Preview */}
-              <div className="mt-5 rounded-2xl border border-cream/25 bg-forest/20 p-4">
+              <div className="mt-5 rounded-2xl border border-white/20 bg-forest/35 p-4">
                 <p className="font-accent text-xs font-semibold italic text-gold">
                   WhatsApp message preview
                 </p>
-                <pre className="mt-1.5 max-h-28 overflow-y-auto font-sans text-xs leading-relaxed whitespace-pre-wrap text-cream/92">
+                <pre className="mt-1.5 max-h-28 overflow-y-auto font-sans text-xs leading-relaxed whitespace-pre-wrap text-white">
                   {previewText}
                 </pre>
               </div>

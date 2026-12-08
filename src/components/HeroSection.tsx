@@ -117,10 +117,10 @@ export function HeroSection() {
             transition={{ duration: 0.65, delay: 0.28 }}
             className="relative z-30 order-2 flex flex-col items-center pb-8 text-center lg:order-1 lg:col-span-3 lg:items-start lg:pb-16 lg:text-left"
           >
-            <span className="font-accent mb-1.5 text-base font-semibold italic text-gold sm:text-lg">
+            <span className="font-accent mb-2 inline-block rounded-full bg-forest/25 px-3.5 py-0.5 text-base font-semibold italic text-white backdrop-blur-xs sm:text-lg">
               Creamy, chilled &amp; real —
             </span>
-            <p className="max-w-xs text-sm leading-relaxed font-medium text-cream/95 sm:text-base">
+            <p className="max-w-xs text-sm leading-relaxed font-medium text-white sm:text-base">
               Discover our collection of creamy tigernut blends and bold,
               refreshing zobo drinks.
             </p>
@@ -170,10 +170,10 @@ export function HeroSection() {
                 </span>
               </div>
               <div className="text-left">
-                <p className="font-accent text-sm font-semibold italic text-gold">
+                <p className="font-accent text-sm font-semibold italic text-white">
                   Chilled Fresh
                 </p>
-                <p className="text-xs font-medium text-cream/85">35cl &amp; 50cl Bottles</p>
+                <p className="text-xs font-medium text-cream/95">35cl &amp; 50cl Bottles</p>
               </div>
             </div>
           </motion.div>
@@ -189,8 +189,11 @@ export function HeroSection() {
               className="pointer-events-none absolute inset-x-[-10%] bottom-5 z-0 flex items-center justify-center sm:inset-x-[-12%] sm:bottom-6 lg:inset-x-[-16%] lg:bottom-8"
             >
               <img
-                src="/images/hero/hero-splash-burst.png"
+                src="/images/hero/hero-splash-burst.webp"
                 alt="Dynamic creamy tigernut milk splash with flying tigernuts, banana slices, ginger, and hibiscus petals"
+                width={1376}
+                height={768}
+                fetchPriority="high"
                 className="w-full max-w-[740px] object-contain drop-shadow-[0_18px_28px_rgba(92,18,12,0.22)] select-none"
               />
             </motion.div>
@@ -206,8 +209,10 @@ export function HeroSection() {
               <motion.img
                 animate={{ y: [0, -9, 0], rotate: [-11, -9, -11] }}
                 transition={{ duration: 5.4, repeat: Infinity, ease: "easeInOut" }}
-                src="/images/products/bottle-35cl-cutout.png"
+                src="/images/products/bottle-35cl-cutout.webp"
                 alt="Cia Natural 35cl slim ribbed tigernut bottle with blue cap"
+                width={341}
+                height={1020}
                 className="h-[205px] w-auto object-contain drop-shadow-[0_22px_28px_rgba(55,14,10,0.42)] sm:h-[265px] lg:h-[315px]"
               />
             </motion.div>
@@ -228,8 +233,10 @@ export function HeroSection() {
                   ease: "easeInOut",
                   delay: 0.6,
                 }}
-                src="/images/products/zobo-concept-cutout.png"
+                src="/images/products/zobo-concept-cutout.webp"
                 alt="Cia Natural Spicy Zobo concept bottle"
+                width={374}
+                height={1020}
                 className="h-[200px] w-auto object-contain drop-shadow-[0_22px_28px_rgba(55,14,10,0.45)] sm:h-[260px] lg:h-[310px]"
               />
             </motion.div>
@@ -245,8 +252,11 @@ export function HeroSection() {
               <motion.img
                 animate={{ y: [0, -10, 0] }}
                 transition={{ duration: 4.8, repeat: Infinity, ease: "easeInOut" }}
-                src="/images/products/bottle-50cl-cutout.png"
+                src="/images/products/bottle-50cl-cutout.webp"
                 alt="Cia Natural 50cl Tiger Nut Drink bottle with authentic Cia Natural label"
+                width={479}
+                height={1020}
+                fetchPriority="high"
                 className="h-[310px] w-auto object-contain drop-shadow-[0_28px_40px_rgba(58,12,8,0.46)] sm:h-[395px] lg:h-[460px]"
               />
             </motion.div>

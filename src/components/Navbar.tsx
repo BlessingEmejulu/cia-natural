@@ -1,12 +1,21 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Menu, MessageCircle, X } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { BRAND, buildQuickWhatsAppUrl } from "@/data/brand";
 
 export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
+
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMobileOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [mobileOpen]);
 
   return (
     <header className="sticky top-0 z-50 border-b border-forest/10 bg-cream/95 backdrop-blur-md">
@@ -38,13 +47,15 @@ export function Navbar() {
         {/* Center Authentic Brand Identity (uses real Cia Natural label emblem) */}
         <a
           href="#top"
-          className="group flex items-center gap-2.5 focus:outline-none"
+          className="group flex items-center gap-2.5 rounded-xl px-1 py-0.5 focus-visible:ring-2 focus-visible:ring-coral focus-visible:ring-offset-2 focus-visible:outline-none"
           aria-label="Cia Natural Home"
         >
           <span className="relative flex h-11 w-9 shrink-0 items-center justify-center transition-transform duration-300 group-hover:scale-105 group-hover:-rotate-3">
             <img
-              src="/images/products/cia-label-badge.png"
+              src="/images/products/cia-label-badge.webp"
               alt="Cia Natural authentic label emblem"
+              width={36}
+              height={44}
               className="h-11 w-auto object-contain drop-shadow-sm"
             />
           </span>

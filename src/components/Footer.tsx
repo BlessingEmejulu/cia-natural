@@ -1,9 +1,15 @@
+"use client";
+
 import React from "react";
 import { MapPin, MessageCircle, Phone } from "lucide-react";
 import { BRAND, buildQuickWhatsAppUrl } from "@/data/brand";
 import { PRODUCTS } from "@/data/products";
 
-export function Footer() {
+interface FooterProps {
+  onSelectDrink: (productId: string) => void;
+}
+
+export function Footer({ onSelectDrink }: FooterProps) {
   return (
     <footer className="bg-forest text-cream">
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-16">
@@ -12,8 +18,11 @@ export function Footer() {
           <div className="md:col-span-5">
             <div className="flex items-center gap-3">
               <img
-                src="/images/products/cia-label-badge.png"
+                src="/images/products/cia-label-badge.webp"
                 alt="Cia Natural authentic label emblem"
+                width={45}
+                height={56}
+                loading="lazy"
                 className="h-14 w-auto object-contain"
               />
               <div>
@@ -25,7 +34,7 @@ export function Footer() {
                 </p>
               </div>
             </div>
-            <p className="mt-4 max-w-sm text-sm leading-relaxed text-cream/75">
+            <p className="mt-4 max-w-sm text-sm leading-relaxed text-cream/80">
               Creamy tigernut blends and bold spicy zobo drinks crafted fresh
               for everyday chilled refreshment. {BRAND.storageNote}.
             </p>
@@ -36,15 +45,16 @@ export function Footer() {
             <h3 className="text-xs font-extrabold tracking-[0.14em] text-gold uppercase">
               Our Drinks
             </h3>
-            <ul className="mt-4 space-y-2.5 text-sm text-cream/80">
+            <ul className="mt-4 space-y-2.5 text-sm text-cream/85">
               {PRODUCTS.map((p) => (
                 <li key={p.id}>
-                  <a
-                    href="#bestsellers"
-                    className="transition-colors hover:text-gold"
+                  <button
+                    type="button"
+                    onClick={() => onSelectDrink(p.id)}
+                    className="rounded-md text-left transition-colors hover:text-gold focus-visible:ring-2 focus-visible:ring-gold focus-visible:outline-none"
                   >
                     {p.name}
-                  </a>
+                  </button>
                 </li>
               ))}
             </ul>
@@ -72,7 +82,7 @@ export function Footer() {
               href={buildQuickWhatsAppUrl()}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-5 inline-flex min-h-[44px] items-center gap-2 rounded-full bg-coral px-5 py-2.5 text-xs font-extrabold tracking-widest text-cream uppercase transition-colors hover:bg-gold hover:text-forest"
+              className="mt-5 inline-flex min-h-[44px] items-center gap-2 rounded-full bg-coral px-5 py-2.5 text-xs font-extrabold tracking-widest text-white uppercase transition-colors hover:bg-gold hover:text-forest focus-visible:ring-2 focus-visible:ring-gold focus-visible:outline-none"
             >
               <MessageCircle className="h-4 w-4" />
               Chat on WhatsApp
@@ -80,7 +90,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col items-center justify-between gap-3 border-t border-cream/15 pt-6 text-xs text-cream/60 sm:flex-row">
+        <div className="mt-12 flex flex-col items-center justify-between gap-3 border-t border-cream/15 pt-6 text-xs text-cream/70 sm:flex-row">
           <p>
             © {new Date().getFullYear()} {BRAND.name}. All rights reserved.
           </p>

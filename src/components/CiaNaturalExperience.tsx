@@ -32,8 +32,14 @@ export function CiaNaturalExperience() {
 
   return (
     <div className="min-h-screen bg-cream text-forest">
+      <a
+        href="#main-content"
+        className="sr-only fixed top-3 left-3 z-[60] rounded-full bg-forest px-4 py-2 text-xs font-extrabold tracking-wider text-cream uppercase shadow-lg focus:not-sr-only focus:ring-2 focus:ring-gold focus:outline-none"
+      >
+        Skip to main content
+      </a>
       <Navbar />
-      <main>
+      <main id="main-content">
         <HeroSection />
         <BrandMarquee />
         <FlavourShowcase
@@ -52,7 +58,7 @@ export function CiaNaturalExperience() {
           selectionVersion={selectionVersion}
         />
       </main>
-      <Footer />
+      <Footer onSelectDrink={(productId) => scrollToOrder(productId, selectedSize)} />
     </div>
   );
 }

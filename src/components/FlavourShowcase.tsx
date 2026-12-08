@@ -77,7 +77,7 @@ function FlavourCircleCard({
       viewport={{ once: true, margin: "-60px" }}
       transition={{ duration: 0.55, delay: index * 0.08, ease: [0.22, 1, 0.36, 1] }}
       whileHover="hover"
-      className="group flex flex-col items-center text-center focus:outline-none"
+      className="group flex flex-col items-center rounded-3xl p-2 text-center focus-visible:ring-2 focus-visible:ring-coral focus-visible:ring-offset-4 focus-visible:outline-none"
     >
       {/* Circular White Container with Vivid Wavy Starburst Splash */}
       <div className="relative flex aspect-square w-full max-w-[265px] items-center justify-center rounded-full bg-white p-4 shadow-[0_14px_34px_rgba(38,59,49,0.08)] ring-1 ring-forest/6 transition-shadow duration-300 group-hover:shadow-[0_22px_44px_rgba(38,59,49,0.16)]">
@@ -99,6 +99,9 @@ function FlavourCircleCard({
         <motion.img
           src={displayBottle}
           alt={product.name}
+          width={240}
+          height={520}
+          loading="lazy"
           variants={{
             hover: { y: -12, scale: 1.08, rotate: index % 2 === 0 ? -3 : 3 },
           }}
@@ -117,6 +120,9 @@ function FlavourCircleCard({
           <img
             src={product.ingredientAccentImage}
             alt={product.ingredientAccentAlt}
+            width={64}
+            height={64}
+            loading="lazy"
             className="h-full w-full object-cover"
           />
         </motion.div>

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Bricolage_Grotesque, Fraunces, Outfit, Poppins } from "next/font/google";
 import { MotionProvider } from "@/components/MotionProvider";
+import { BRAND } from "@/data/brand";
 import "./globals.css";
 
 const bricolageGrotesque = Bricolage_Grotesque({
@@ -32,7 +33,10 @@ const poppins = Poppins({
   display: "swap",
 });
 
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: "Cia Natural — Goodness in Every Sip | Tigernut & Spicy Zobo Drinks",
   description:
     "Discover Cia Natural's creamy tigernut blends and bold, refreshing spicy zobo drinks crafted in Uli Campus, Nigeria. Available chilled in 35cl and 50cl bottles.",
@@ -44,6 +48,44 @@ export const metadata: Metadata = {
     "Natural Nigerian Drinks",
     "Banana Tigernut",
   ],
+  openGraph: {
+    type: "website",
+    locale: "en_NG",
+    siteName: BRAND.name,
+    title: "Cia Natural — Goodness in Every Sip",
+    description:
+      "Creamy tigernut blends and bold spicy zobo drinks in 35cl & 50cl bottles. Crafted in Uli Campus, Nigeria.",
+    images: [
+      {
+        url: "/images/og-share.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Cia Natural 35cl and 50cl chilled Tigernut and Spicy Zobo bottles",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Cia Natural — Goodness in Every Sip",
+    description:
+      "Creamy tigernut blends and bold spicy zobo drinks in 35cl & 50cl bottles. Order directly on WhatsApp.",
+    images: ["/images/og-share.jpg"],
+  },
+};
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "FoodEstablishment",
+  name: BRAND.name,
+  description:
+    "Creamy tigernut blends (Plain, Banana Blend, Spicy) and bold Spicy Zobo drinks available in 35cl and 50cl bottles.",
+  telephone: BRAND.displayPhone,
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Uli Campus",
+    addressCountry: "NG",
+  },
+  servesCuisine: "Natural Beverages",
 };
 
 export default function RootLayout({
@@ -57,6 +99,10 @@ export default function RootLayout({
       className={`${bricolageGrotesque.variable} ${fraunces.variable} ${outfit.variable} ${poppins.variable}`}
     >
       <body className="bg-cream font-sans text-forest antialiased selection:bg-coral selection:text-cream">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
         <MotionProvider>{children}</MotionProvider>
       </body>
     </html>
