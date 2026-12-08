@@ -7,24 +7,18 @@ export const BRAND = {
   displayPhone: "+234 813 809 1981",
   secondaryPhone: "07033054197",
   storageNote: "Keep frozen · Shake and take",
-  navLinksLeft: [
-    { label: "Flavours", href: "#flavours" },
-    { label: "Bestsellers", href: "#bestsellers" },
-    { label: "Bottle Sizes", href: "#sizes" },
-  ],
-  navLinksRight: [
+  navLinks: [
+    { label: "Drinks", href: "#drinks" },
+    { label: "Our Craft", href: "#craft" },
+    { label: "Sizes", href: "#sizes" },
     { label: "Ingredients", href: "#ingredients" },
     { label: "Order", href: "#order" },
   ],
-  marqueeItems: [
-    "100% NATURAL",
-    "NO SUGAR & PRESERVATIVES",
-    "KEEP FROZEN",
-    "SHAKE AND TAKE",
-    "35CL & 50CL BOTTLES",
-    "ULI CAMPUS, NIGERIA",
-    "CREAMY TIGERNUT BLENDS",
-    "BOLD SPICY ZOBO",
+  shelfFacts: [
+    "100% Natural",
+    "No Sugar & Preservatives",
+    "Keep Frozen",
+    "Shake & Take",
   ],
 } as const;
 
@@ -50,7 +44,10 @@ export function buildWhatsAppOrderMessage(input: WhatsAppOrderInput): string {
     lines.push(`Note: ${input.message.trim()}`);
   }
 
-  lines.push("", "Please let me know the current price and delivery/pickup details around Uli Campus.");
+  lines.push(
+    "",
+    "Please let me know the current price and delivery/pickup details around Uli Campus."
+  );
 
   return lines.join("\n");
 }
@@ -59,7 +56,10 @@ export function buildWhatsAppUrl(text: string): string {
   return `https://wa.me/${BRAND.whatsappNumber}?text=${encodeURIComponent(text)}`;
 }
 
-export function buildQuickWhatsAppUrl(productName?: string, size?: "35cl" | "50cl"): string {
+export function buildQuickWhatsAppUrl(
+  productName?: string,
+  size?: "35cl" | "50cl"
+): string {
   if (!productName) {
     return buildWhatsAppUrl(
       "Hello Cia Natural! I would like to enquire about your chilled Tigernut and Spicy Zobo drinks."

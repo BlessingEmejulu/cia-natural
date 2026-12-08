@@ -4,9 +4,8 @@ import React, { useState } from "react";
 import { PRODUCTS, type BottleSizeId } from "@/data/products";
 import { Navbar } from "./Navbar";
 import { HeroSection } from "./HeroSection";
-import { BrandMarquee } from "./BrandMarquee";
-import { FlavourShowcase } from "./FlavourShowcase";
-import { BestsellerSection } from "./BestsellerSection";
+import { DrinksLineupSection } from "./DrinksLineupSection";
+import { CraftStorySection } from "./CraftStorySection";
 import { BottleSizeSection } from "./BottleSizeSection";
 import { IngredientSection } from "./IngredientSection";
 import { OrderSection } from "./OrderSection";
@@ -34,20 +33,17 @@ export function CiaNaturalExperience() {
     <div className="min-h-screen bg-cream text-forest">
       <a
         href="#main-content"
-        className="sr-only fixed top-3 left-3 z-[60] rounded-full bg-forest px-4 py-2 text-xs font-extrabold tracking-wider text-cream uppercase shadow-lg focus:not-sr-only focus:ring-2 focus:ring-gold focus:outline-none"
+        className="sr-only fixed top-3 left-3 z-[60] rounded-sm bg-forest px-4 py-2 text-xs font-extrabold tracking-wider text-cream uppercase shadow-lg focus:not-sr-only focus:ring-2 focus:ring-gold focus:outline-none"
       >
         Skip to main content
       </a>
       <Navbar />
       <main id="main-content">
         <HeroSection />
-        <BrandMarquee />
-        <FlavourShowcase
-          onSelectFlavour={(productId) => scrollToOrder(productId, selectedSize)}
-        />
-        <BestsellerSection
+        <DrinksLineupSection
           onPrefillOrder={(productId, size) => scrollToOrder(productId, size)}
         />
+        <CraftStorySection />
         <BottleSizeSection
           onPickSize={(size) => scrollToOrder(selectedProductId, size)}
         />
@@ -58,7 +54,9 @@ export function CiaNaturalExperience() {
           selectionVersion={selectionVersion}
         />
       </main>
-      <Footer onSelectDrink={(productId) => scrollToOrder(productId, selectedSize)} />
+      <Footer
+        onSelectDrink={(productId) => scrollToOrder(productId, selectedSize)}
+      />
     </div>
   );
 }

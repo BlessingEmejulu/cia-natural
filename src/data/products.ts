@@ -3,89 +3,64 @@ export type BottleSizeId = "35cl" | "50cl";
 export interface BottleSizeSpec {
   id: BottleSizeId;
   label: string;
-  volumeTitle: string;
-  subtitle: string;
-  capColor: string;
+  title: string;
+  capNote: string;
   capHex: string;
-  bottleStyle: string;
-  bestFor: string;
+  description: string;
   imageCutout: string;
+  imageStudio: string;
   pricePlaceholder: string;
-  highlights: string[];
 }
 
 export interface ProductItem {
   id: string;
   name: string;
   shortName: string;
-  bracketLabel: string;
-  category: "Tigernut Blend" | "Hibiscus Infusion";
-  tagline: string;
+  category: "Tigernut Blend" | "Hibiscus Drink";
   description: string;
-  flavourNotes: string[];
-  accentBg: string;
-  accentRing: string;
-  accentText: string;
-  badgeLabel?: string;
+  flavourSummary: string;
+  surfaceBg: string;
+  accentHex: string;
   isConceptPhoto?: boolean;
-  /** Real bottle images mapped per bottle size */
   images: {
     "35cl": string;
     "50cl": string;
   };
-  /** Visual accent ingredient thumbnail shown alongside the bottle */
-  ingredientAccentImage: string;
-  ingredientAccentAlt: string;
-  /** Price placeholders — update centrally when prices are finalized */
   pricePlaceholders: Record<BottleSizeId, string>;
 }
 
 export interface IngredientStory {
   id: string;
   name: string;
-  localNote: string;
-  role: string;
-  sensoryNote: string;
+  subtitle: string;
+  note: string;
   image: string;
-  accentColor: string;
-  tagColor: string;
-  usedIn: string[];
 }
 
 export const BOTTLE_SIZES: Record<BottleSizeId, BottleSizeSpec> = {
   "35cl": {
     id: "35cl",
     label: "35cl",
-    volumeTitle: "35cl Grab & Sip",
-    subtitle: "Slim Ribbed Bottle · Blue Cap",
-    capColor: "Blue Cap",
+    title: "35cl · Blue Cap",
+    capNote: "Slim ribbed bottle",
     capHex: "#1E40AF",
-    bottleStyle: "Slim ribbed grip bottle",
-    bestFor: "Between lectures, quick campus strolls, and chilled solo refreshment.",
+    description:
+      "Light, easy to grip when icy cold, and built to slip into your bag between classes.",
     imageCutout: "/images/products/bottle-35cl-cutout.webp",
-    pricePlaceholder: "Ask price on WhatsApp",
-    highlights: [
-      "Signature blue screw cap",
-      "Easy-hold slim ribbed silhouette",
-      "Fits effortlessly in lecture bags",
-    ],
+    imageStudio: "/images/products/bottle-35cl-studio.webp",
+    pricePlaceholder: "Ask on WhatsApp",
   },
   "50cl": {
     id: "50cl",
     label: "50cl",
-    volumeTitle: "50cl Full Pour",
-    subtitle: "Rounded Classic Bottle · Black Cap",
-    capColor: "Black Cap",
+    title: "50cl · Black Cap",
+    capNote: "Classic rounded bottle",
     capHex: "#18181B",
-    bottleStyle: "Generous rounded classic bottle",
-    bestFor: "Long study sessions, sharing with friends, and stocking the hostel freezer.",
+    description:
+      "A fuller pour for long study sessions, sharing with friends, or keeping stocked in the freezer.",
     imageCutout: "/images/products/bottle-50cl-cutout.webp",
-    pricePlaceholder: "Ask price on WhatsApp",
-    highlights: [
-      "Signature matte black screw cap",
-      "Classic rounded wide-label bottle",
-      "More creamy sips per chill",
-    ],
+    imageStudio: "/images/products/bottle-50cl-studio.webp",
+    pricePlaceholder: "Ask on WhatsApp",
   },
 };
 
@@ -94,22 +69,16 @@ export const PRODUCTS: ProductItem[] = [
     id: "plain-tigernut",
     name: "Plain Tigernut Drink",
     shortName: "Plain Tigernut",
-    bracketLabel: "PLAIN TIGERNUT",
     category: "Tigernut Blend",
-    tagline: "Silky, nutty, and purely classic.",
     description:
-      "Our signature chilled tigernut blend — rich, naturally smooth, and pressed for a clean, creamy finish from first shake to last drop.",
-    flavourNotes: ["Creamy", "Toasted Nut", "Clean Finish"],
-    accentBg: "#F0C46A",
-    accentRing: "#D99F38",
-    accentText: "#263B31",
-    badgeLabel: "Campus Classic",
+      "Just soaked tigernuts, pressed thick and smooth with natural nutty sweetness and no added sugar.",
+    flavourSummary: "Creamy, toasted nut, clean finish",
+    surfaceBg: "#EFE3C8",
+    accentHex: "#C98D2B",
     images: {
       "35cl": "/images/products/bottle-35cl-cutout.webp",
       "50cl": "/images/products/bottle-50cl-cutout.webp",
     },
-    ingredientAccentImage: "/images/ingredients/tigernuts.webp",
-    ingredientAccentAlt: "Fresh golden tigernuts with creamy milk splash",
     pricePlaceholders: {
       "35cl": "Price on request",
       "50cl": "Price on request",
@@ -119,22 +88,16 @@ export const PRODUCTS: ProductItem[] = [
     id: "banana-blend",
     name: "Banana Blend Tigernut Drink",
     shortName: "Banana Blend",
-    bracketLabel: "BANANA BLEND",
     category: "Tigernut Blend",
-    tagline: "Velvety ripe banana meets creamy tigernut.",
     description:
-      "Blended with sun-ripened bananas for an extra-luscious, mellow sweetness and a thick, smooth texture that tastes like pure sunshine chilled.",
-    flavourNotes: ["Ripe Banana", "Velvety", "Mellow Sweet"],
-    accentBg: "#B9C96A",
-    accentRing: "#8EA43B",
-    accentText: "#263B31",
-    badgeLabel: "Creamy Favourite",
+      "Sun-ripened banana blended straight into our classic tigernut milk for a thicker, softer sweetness.",
+    flavourSummary: "Ripe banana, velvety texture",
+    surfaceBg: "#E4E9CE",
+    accentHex: "#6D8328",
     images: {
       "35cl": "/images/products/bottle-35cl-cutout.webp",
       "50cl": "/images/products/bottle-50cl-cutout.webp",
     },
-    ingredientAccentImage: "/images/ingredients/bananas.webp",
-    ingredientAccentAlt: "Fresh ripe yellow bananas with creamy swirl",
     pricePlaceholders: {
       "35cl": "Price on request",
       "50cl": "Price on request",
@@ -144,22 +107,16 @@ export const PRODUCTS: ProductItem[] = [
     id: "spicy-tigernut",
     name: "Spicy Tigernut Drink",
     shortName: "Spicy Tigernut",
-    bracketLabel: "SPICY TIGERNUT",
     category: "Tigernut Blend",
-    tagline: "Creamy chill with a lively ginger kick.",
     description:
-      "Everything you love about our cold-pressed tigernut drink elevated with fresh zesty ginger for a crisp, warming finish that wakes up every sip.",
-    flavourNotes: ["Fresh Ginger", "Zesty Kick", "Smooth Cream"],
-    accentBg: "#E8846B",
-    accentRing: "#D95B50",
-    accentText: "#263B31",
-    badgeLabel: "Bold Zing",
+      "Cold, creamy tigernut balanced with freshly pressed ginger root for a clean, warming finish.",
+    flavourSummary: "Smooth cream, fresh ginger kick",
+    surfaceBg: "#F2DCCE",
+    accentHex: "#B84733",
     images: {
       "35cl": "/images/products/bottle-35cl-cutout.webp",
       "50cl": "/images/products/bottle-50cl-cutout.webp",
     },
-    ingredientAccentImage: "/images/ingredients/ginger.webp",
-    ingredientAccentAlt: "Fresh sliced golden ginger root with water droplets",
     pricePlaceholders: {
       "35cl": "Price on request",
       "50cl": "Price on request",
@@ -169,23 +126,17 @@ export const PRODUCTS: ProductItem[] = [
     id: "spicy-zobo",
     name: "Spicy Zobo Drink",
     shortName: "Spicy Zobo",
-    bracketLabel: "SPICY ZOBO",
-    category: "Hibiscus Infusion",
-    tagline: "Ruby-bold hibiscus brewed with warm spice.",
+    category: "Hibiscus Drink",
     description:
-      "Deep crimson hibiscus petals steeped slow with lively ginger notes for a tart, aromatic, icy-cold refresher with unmistakable personality.",
-    flavourNotes: ["Ruby Hibiscus", "Tart & Bright", "Spiced Finish"],
-    accentBg: "#D95B50",
-    accentRing: "#A32A35",
-    accentText: "#FFFFFF",
-    badgeLabel: "Ruby Refresher",
+      "Deep ruby hibiscus petals steeped slowly with warm ginger spice. Tart, aromatic, and best poured over ice.",
+    flavourSummary: "Ruby hibiscus, bright tang, spiced finish",
+    surfaceBg: "#F0D5DA",
+    accentHex: "#841F2B",
     isConceptPhoto: true,
     images: {
       "35cl": "/images/products/zobo-concept-cutout.webp",
       "50cl": "/images/products/zobo-concept-cutout.webp",
     },
-    ingredientAccentImage: "/images/ingredients/hibiscus.webp",
-    ingredientAccentAlt: "Deep ruby dried and fresh hibiscus flowers",
     pricePlaceholders: {
       "35cl": "Price on request",
       "50cl": "Price on request",
@@ -197,49 +148,29 @@ export const INGREDIENTS: IngredientStory[] = [
   {
     id: "tigernuts",
     name: "Tigernuts",
-    localNote: "Aya · Golden Harvest",
-    role: "The Creamy Heart",
-    sensoryNote:
-      "Carefully washed, soaked, and blended fresh to deliver our unmistakable smooth, nutty richness in every bottle.",
+    subtitle: "Aya",
+    note: "Soaked and pressed fresh for a rich, naturally sweet creamy base.",
     image: "/images/ingredients/tigernuts.webp",
-    accentColor: "#F0C46A",
-    tagColor: "#263B31",
-    usedIn: ["Plain Tigernut", "Banana Blend", "Spicy Tigernut"],
   },
   {
     id: "bananas",
     name: "Ripe Bananas",
-    localNote: "Sun-Sweetened Fruit",
-    role: "Velvety Natural Sweetness",
-    sensoryNote:
-      "Picked sweet and blended smooth for a lush, tropical creaminess that elevates our Banana Blend without heaviness.",
+    subtitle: "Whole fruit",
+    note: "Blended ripe to give our Banana Blend its thick, mellow body.",
     image: "/images/ingredients/bananas.webp",
-    accentColor: "#B9C96A",
-    tagColor: "#263B31",
-    usedIn: ["Banana Blend"],
   },
   {
     id: "ginger",
     name: "Fresh Ginger",
-    localNote: "Zesty Aromatic Root",
-    role: "The Signature Kick",
-    sensoryNote:
-      "Bright, peppery, and aromatic — layered in fresh to give both Spicy Tigernut and Spicy Zobo their crisp, lively finish.",
+    subtitle: "Pressed root",
+    note: "Peppery and aromatic, giving Spicy Tigernut and Spicy Zobo their bite.",
     image: "/images/ingredients/ginger.webp",
-    accentColor: "#F0C46A",
-    tagColor: "#263B31",
-    usedIn: ["Spicy Tigernut", "Spicy Zobo"],
   },
   {
     id: "hibiscus",
     name: "Hibiscus Flowers",
-    localNote: "Deep Ruby Zobo Petals",
-    role: "Bold Colour & Tang",
-    sensoryNote:
-      "Rich crimson calyces steeped slowly for an intensely floral aroma, jewel-toned colour, and crisp tartness best served ice-cold.",
+    subtitle: "Zobo calyces",
+    note: "Steeped slow for deep crimson colour, floral aroma, and crisp tartness.",
     image: "/images/ingredients/hibiscus.webp",
-    accentColor: "#B93E33",
-    tagColor: "#FFFFFF",
-    usedIn: ["Spicy Zobo"],
   },
 ];

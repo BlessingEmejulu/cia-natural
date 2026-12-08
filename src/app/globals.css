@@ -1,15 +1,16 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-cream: #F8F3E9;
-  --color-cream-deep: #EFE6D5;
-  --color-teal: #176B59;
-  --color-teal-dark: #0F4E40;
-  --color-lime: #B9C96A;
-  --color-gold: #F0C46A;
-  --color-coral: #D95B50;
-  --color-coral-deep: #C4463B;
-  --color-forest: #263B31;
+  --color-cream: #F7F1E5;
+  --color-cream-deep: #EDE4D3;
+  --color-teal: #145345;
+  --color-teal-dark: #0E3D32;
+  --color-lime: #B4C462;
+  --color-gold: #E5B454;
+  --color-coral: #C94A3E;
+  --color-coral-deep: #A9382D;
+  --color-ruby: #7F1D2A;
+  --color-forest: #1E3229;
 
   --font-display: var(--font-bricolage), system-ui, sans-serif;
   --font-accent: var(--font-fraunces), Georgia, serif;
@@ -18,12 +19,12 @@
 }
 
 :root {
-  --bg-cream: #F8F3E9;
-  --brand-teal: #176B59;
-  --brand-lime: #B9C96A;
-  --brand-gold: #F0C46A;
-  --brand-coral: #D95B50;
-  --text-forest: #263B31;
+  --bg-cream: #F7F1E5;
+  --brand-teal: #145345;
+  --brand-lime: #B4C462;
+  --brand-gold: #E5B454;
+  --brand-coral: #C94A3E;
+  --text-forest: #1E3229;
 }
 
 html {
@@ -48,73 +49,24 @@ body {
   }
 }
 
-/* Ensure display headlines & product titles always carry bold 800 weight & tight expressive tracking */
 .font-display {
   font-family: var(--font-display);
   font-weight: 800;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.035em;
 }
 
 .font-accent {
   font-family: var(--font-accent);
-  font-variation-settings: "SOFT" 80, "WONK" 1;
+  font-variation-settings: "SOFT" 70, "WONK" 1;
 }
 
 ::selection {
-  background-color: #D95B50;
-  color: #F8F3E9;
-}
-
-@keyframes cia-marquee {
-  0% {
-    transform: translateX(0%);
-  }
-  100% {
-    transform: translateX(-50%);
-  }
-}
-
-.animate-cia-marquee {
-  animation: cia-marquee 26s linear infinite;
-}
-
-.animate-cia-marquee:hover {
-  animation-play-state: paused;
-}
-
-@keyframes cia-spin-slow {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-.animate-cia-spin-slow {
-  animation: cia-spin-slow 22s linear infinite;
+  background-color: #C94A3E;
+  color: #F7F1E5;
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-  .animate-cia-marquee,
-  .animate-cia-spin-slow {
-    animation: none !important;
-  }
-}
-
-/* Editorial subtle pattern behind bestseller cards */
-.bg-teal-pattern {
-  background-image:
-    radial-gradient(circle at 20% 25%, rgba(240, 196, 106, 0.14) 0%, transparent 45%),
-    radial-gradient(circle at 80% 75%, rgba(185, 201, 106, 0.12) 0%, transparent 50%),
-    repeating-linear-gradient(
-      -35deg,
-      rgba(248, 243, 233, 0.03) 0px,
-      rgba(248, 243, 233, 0.03) 14px,
-      transparent 14px,
-      transparent 34px
-    );
 }
