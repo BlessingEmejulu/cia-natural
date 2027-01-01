@@ -1,16 +1,15 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-cream: #F7F1E5;
-  --color-cream-deep: #EDE4D3;
-  --color-teal: #145345;
-  --color-teal-dark: #0E3D32;
-  --color-lime: #B4C462;
-  --color-gold: #E5B454;
-  --color-coral: #C94A3E;
-  --color-coral-deep: #A9382D;
-  --color-ruby: #7F1D2A;
-  --color-forest: #1E3229;
+  --color-cream: #F8F3E9;
+  --color-cream-deep: #EFE6D5;
+  --color-teal: #176B59;
+  --color-teal-dark: #0F4E40;
+  --color-lime: #B9C96A;
+  --color-gold: #F0C46A;
+  --color-coral: #D95B50;
+  --color-coral-deep: #B93E33;
+  --color-forest: #263B31;
 
   --font-display: var(--font-bricolage), system-ui, sans-serif;
   --font-accent: var(--font-fraunces), Georgia, serif;
@@ -19,12 +18,12 @@
 }
 
 :root {
-  --bg-cream: #F7F1E5;
-  --brand-teal: #145345;
-  --brand-lime: #B4C462;
-  --brand-gold: #E5B454;
-  --brand-coral: #C94A3E;
-  --text-forest: #1E3229;
+  --bg-cream: #F8F3E9;
+  --brand-teal: #176B59;
+  --brand-lime: #B9C96A;
+  --brand-gold: #F0C46A;
+  --brand-coral: #D95B50;
+  --text-forest: #263B31;
 }
 
 html {
@@ -52,17 +51,47 @@ body {
 .font-display {
   font-family: var(--font-display);
   font-weight: 800;
-  letter-spacing: -0.035em;
+  letter-spacing: -0.03em;
 }
 
 .font-accent {
   font-family: var(--font-accent);
-  font-variation-settings: "SOFT" 70, "WONK" 1;
+  font-variation-settings: "SOFT" 80, "WONK" 1;
 }
 
 ::selection {
-  background-color: #C94A3E;
-  color: #F7F1E5;
+  background-color: #D95B50;
+  color: #F8F3E9;
+}
+
+/* Hide native number input spinners */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type="number"] {
+  -moz-appearance: textfield;
+}
+
+/* Hide scrollbar on horizontal carousel track */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Editorial subtle pattern behind bestseller section */
+.bg-teal-pattern {
+  background-image: repeating-linear-gradient(
+    -35deg,
+    rgba(248, 243, 233, 0.03) 0px,
+    rgba(248, 243, 233, 0.03) 14px,
+    transparent 14px,
+    transparent 34px
+  );
 }
 
 @media (prefers-reduced-motion: reduce) {

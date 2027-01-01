@@ -1,4 +1,4 @@
-import { CiaNaturalExperience } from "@/components/CiaNaturalExperience";
+import { CiaNaturalExperience } from "../components/CiaNaturalExperience";
 
 export default function HomePage() {
   return <CiaNaturalExperience />;
